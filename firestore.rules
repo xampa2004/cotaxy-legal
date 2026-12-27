@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // El administrador crea y borra usuarios autorizados desde Firebase Console
+    // (la consola salta estas reglas). Cada usuario solo puede leer/borrar su propio permiso.
+    match /allowed_users/{mail} {
+      allow get, delete: if request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() == mail;
+      allow list, create, update: if false;
+    }
+
+    // Solicitudes de acceso: cada usuario solo puede crear/actualizar/borrar/leer la suya
+    // y siempre con estado "pending". El administrador las revisa en Firebase Console.
+    match /access_requests/{mail} {
+      allow create, update: if request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() == mail
+        && request.resource.data.email == mail
+        && request.resource.data.status == 'pending';
+      allow get, delete: if request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() == mail;
+      allow list: if false;
+    }
+  }
+}
