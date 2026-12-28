@@ -1,26 +1,29 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // El administrador crea y borra usuarios autorizados desde Firebase Console
-    // (la consola salta estas reglas). Cada usuario solo puede leer/borrar su propio permiso.
-    match /allowed_users/{mail} {
-      allow get, delete: if request.auth != null
+    function esPropio(mail) {
+      return request.auth != null
         && request.auth.token.email != null
+        && request.auth.token.email_verified == true
         && request.auth.token.email.lower() == mail;
+    }
+
+    // El administrador crea usuarios autorizados desde Firebase Console
+    // (la consola salta estas reglas).
+    match /allowed_users/{mail} {
+      allow get, delete: if esPropio(mail);
       allow list, create, update: if false;
     }
 
-    // Solicitudes de acceso: cada usuario solo puede crear/actualizar/borrar/leer la suya
-    // y siempre con estado "pending". El administrador las revisa en Firebase Console.
+    // Solicitudes de acceso: cada usuario solo la suya, pendiente y sin campos extra.
     match /access_requests/{mail} {
-      allow create, update: if request.auth != null
-        && request.auth.token.email != null
-        && request.auth.token.email.lower() == mail
+      allow create, update: if esPropio(mail)
+        && request.resource.data.keys().hasOnly(['email', 'status', 'requestedAt', 'appVersion'])
         && request.resource.data.email == mail
-        && request.resource.data.status == 'pending';
-      allow get, delete: if request.auth != null
-        && request.auth.token.email != null
-        && request.auth.token.email.lower() == mail;
+        && request.resource.data.status == 'pending'
+        && request.resource.data.appVersion is string
+        && request.resource.data.appVersion.size() < 20;
+      allow get, delete: if esPropio(mail);
       allow list: if false;
     }
   }

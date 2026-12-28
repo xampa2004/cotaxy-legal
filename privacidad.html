@@ -8,7 +8,7 @@
 </head>
 <body>
 <h1>Política de privacidad de Cota XY</h1>
-<p><small>Versión 1.0 · 27 de diciembre de 2026 · Titular: Juan Pablo Jara · Contacto: <a href="mailto:xampa2004@gmail.com">xampa2004@gmail.com</a></small></p>
+<p><small>Versión 1.1 · 27 de diciembre de 2026 · Titular: Juan Pablo Jara · Contacto: <a href="mailto:xampa2004@gmail.com">xampa2004@gmail.com</a></small></p>
 
 <h2>1. Responsable</h2>
 <p>El responsable del tratamiento es <strong>Juan Pablo Jara</strong>, con correo de contacto <a href="mailto:xampa2004@gmail.com">xampa2004@gmail.com</a>. Esta política se aplica a la aplicación Android Cota XY (en adelante, «la app»).</p>
@@ -19,6 +19,9 @@
 <li><strong>Solicitud de acceso:</strong> si tu correo aún no está autorizado, se guarda tu correo, la fecha de la solicitud y la versión de la app en la lista de solicitudes pendientes para que el administrador la revise.</li>
 <li><strong>Contenido que creas:</strong> rutas, puntos GPS, fotos, vídeos, marcas y cronologías importadas. Se guardan en el almacenamiento interno de tu móvil.</li>
 <li><strong>Ficha de emergencia:</strong> los datos de contacto médico que decidas guardar permanecen en tu móvil y solo se comparten si tú eliges expresamente incluir la ficha al compartir una ubicación.</li>
+<li><strong>Perfil para calorías:</strong> peso, edad y sexo, si decides indicarlos. Permanecen en tu móvil.</li>
+<li><strong>Grabación y análisis:</strong> lecturas originales del GPS (para corregir tramos con fallos), mapa de rutas recorridas, rutas repetidas y cimas conseguidas. Se calculan y guardan en el móvil.</li>
+<li><strong>Sensores, batería y espacio:</strong> la brújula (para identificar cimas), el nivel de batería (pantalla SOS) y el espacio ocupado (gestor de espacio) se consultan en el móvil.</li>
 <li><strong>Estadísticas de uso:</strong> no se usan herramientas de analítica, publicidad ni seguimiento.</li>
 </ul>
 
@@ -27,8 +30,8 @@
 
 <h2>4. Finalidades y base jurídica</h2>
 <ul>
-<li>Prestar el servicio de rutas, grabación, mapas y estadísticas: ejecución del uso de la app.</li>
-<li>Gestionar el acceso privado y las solicitudes: tu consentimiento y el interés legítimo en controlar el acceso.</li>
+<li>Prestar el servicio de rutas, grabación, mapas y estadísticas: ejecución de las condiciones de uso que aceptas (art. 6.1.b RGPD).</li>
+<li>Gestionar el acceso privado y las solicitudes: aplicación de medidas previas a petición tuya (art. 6.1.b) e interés legítimo en controlar el acceso (art. 6.1.f).</li>
 <li>Atender solicitudes de soporte o eliminación de cuenta: tu solicitud y obligaciones legales.</li>
 </ul>
 
@@ -36,17 +39,22 @@
 <p>Algunas funciones se conectan a servicios gratuitos de terceros y pueden recibir tu dirección IP y las coordenadas consultadas:</p>
 <ul>
 <li><strong>Firebase Authentication y Cloud Firestore (Google):</strong> inicio de sesión, lista de usuarios autorizados y solicitudes de acceso.</li>
-<li><strong>Open-Meteo:</strong> previsiones de lluvia y temperatura.</li>
+<li><strong>Open-Meteo:</strong> previsiones de lluvia y temperatura, también al convocar al grupo (coordenadas y fecha).</li>
+<li><strong>Overpass (OpenStreetMap):</strong> buscador de rutas y aparcamientos cercanos al inicio; recibe la zona y la búsqueda consultadas.</li>
+<li><strong>Google Maps:</strong> si usas «Cómo llegar», se abre con el destino elegido.</li>
 <li><strong>AEMET:</strong> avisos meteorológicos oficiales.</li>
-<li><strong>OpenStreetMap / Overpass:</strong> rutas, senderos, aparcamientos y búsqueda de lugares.</li>
-<li><strong>MapLibre y proveedores de mapas y relieve configurados en la app:</strong> carga de mapas, satélite y relieve.</li>
-<li><strong>Google Maps (mediante enlace o intent):</strong> navegación a pie o en coche, si eliges usar esa función.</li>
-<li><strong>IGN / PNOA:</strong> imagen de satélite para la tarjeta resumen, cuando esté disponible.</li>
+<li><strong>Nominatim (OpenStreetMap):</strong> nombres de lugares a partir de coordenadas y búsquedas.</li>
+<li><strong>routing.openstreetmap.de y BRouter:</strong> cálculo de rutas entre los puntos que marcas.</li>
+<li><strong>IGN/PNOA (tarjeta resumen):</strong> recibe la zona del mapa que se necesita para la imagen.</li>
+<li><strong>OpenFreeMap, IGN/PNOA, otros proveedores de mapas configurados y Amazon Web Services (datos de relieve):</strong> carga de mapas, satélite y altitudes.</li>
 </ul>
-<p>No vendemos tus datos ni los cedemos para publicidad.</p>
+<p>No vendemos tus datos ni los cedemos para publicidad. Google y otros de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo, con las garantías que describen en sus propias políticas.</p>
+<p><strong>SOS:</strong> muestra tu posición, altitud, ruta y batería. No llama ni envía nada solo: tú decides llamar al 112, copiar o compartir. La ficha médica solo se incluye si lo eliges.</p>
+<p><strong>Convocar al grupo:</strong> prepara un mensaje con fecha, punto de quedada, datos de la ruta, previsión y archivo GPX, que envías tú con la aplicación que elijas. Las <strong>tarjetas resumen</strong> pueden mostrar nombre, lugar, fecha y trazado.</p>
+<p><strong>Lo que tú compartes:</strong> las rutas, fotos (que pueden incluir las coordenadas donde se hicieron), vídeos, copias de seguridad en ZIP y mensajes con tu ubicación salen del móvil cuando tú decides enviarlos.</p>
 
 <h2>6. Conservación y seguridad</h2>
-<p>Los datos de la cuenta se conservan mientras la cuenta esté activa y se eliminan cuando usas «Eliminar cuenta» en la app o lo solicitas por correo. Los datos de rutas y ficha de emergencia pueden eliminarse borrando las rutas en la app, borrando los datos de la app o desinstalándola. Las copias de seguridad en la nube de Android están desactivadas para los datos de la app.</p>
+<p>Los datos de la cuenta (incluido el registro de autenticación en Firebase) se conservan mientras la cuenta esté activa y se eliminan cuando usas «Eliminar cuenta» en la app o lo solicitas por correo. Las solicitudes de acceso no aprobadas se borran en un máximo de 90 días. Los datos de rutas y ficha de emergencia pueden eliminarse borrando las rutas en la app, borrando los datos de la app o desinstalándola. También puedes borrar la Cronología importada y, desde el gestor de espacio, mapas, vídeos, fotos y temporales. Las copias de seguridad en la nube de Android están desactivadas para los datos de la app.</p>
 
 <h2>7. Tus derechos</h2>
 <p>Puedes solicitar acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <a href="mailto:xampa2004@gmail.com">xampa2004@gmail.com</a>. También puedes eliminar tu cuenta directamente desde la app (Ajustes › Cuenta › Eliminar cuenta) o consultar las instrucciones en <a href="eliminar-cuenta.html">eliminar-cuenta.html</a>. Puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
